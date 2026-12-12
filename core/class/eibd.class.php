@@ -503,7 +503,6 @@ class eibd extends eqLogic {
 		}
 	}
 	public static function BusMonitor() { 
-		self::InitInformation();
 		log::add('eibd', 'info', '[Moniteur Bus] Lancement du Bus Monitor');
 		$host=config::byKey('EibdHost', 'eibd');
 		$port=config::byKey('EibdPort', 'eibd');
@@ -518,7 +517,8 @@ class eibd extends eqLogic {
 				log::add('eibd', 'debug', '[Moniteur Bus][Erreur] EIBOpen_GroupSocket : '. $conBusMonitor->getLastError());
 				continue;
 			}
-			while(true) {
+			self::InitInformation();
+			while($conBusMonitor->getLastError() != 2) {
 				$buf = new EIBBuffer();
 				$src = new EIBAddr();
 				$dest = new EIBAddr();
